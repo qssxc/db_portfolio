@@ -1,0 +1,10 @@
+<nav class="navbar">
+    <div class="page-title">
+        My <%= title %>
+    </div>
+    <ul class="menu">
+        <li><a href="/user">유저목록</a></li>
+        <li><a href="/user/<%= user ? user.user_id : '' %>">내 프로필</a></li>
+        <li><a href="/logout">로그아웃</a></li>
+    </ul>
+</nav>

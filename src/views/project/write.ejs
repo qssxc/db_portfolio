@@ -1,0 +1,35 @@
+<form action="/project" method="POST">
+    <div class="input-group">
+        <label>프로젝트명</label>
+        <input type="text" name="project_name" required>
+    </div>
+
+    <div class="input-group">
+        <label>진행 기간</label>
+        <input type="date" name="start_date"> ~ <input type="date" name="end_date">
+    </div>
+
+    <div class="input-group">
+        <label>관련 링크 (GitHub/배포URL)</label>
+        <input type="text" name="url" placeholder="https://...">
+    </div>
+
+    <div class="input-group">
+        <label>사용 기술</label>
+        <div class="tech-checkboxes">
+            <% techs.forEach(function(tech) { %>
+                <label style="margin-right: 10px;">
+                    <input type="checkbox" name="tech_ids" value="<%= tech.tech_id %>">
+                    <%= tech.tech_name %>
+                </label>
+            <% }); %>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>상세 설명</label>
+        <textarea name="description" rows="10"></textarea>
+    </div>
+
+    <button type="submit">등록하기</button>
+</form>

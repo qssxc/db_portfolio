@@ -1,0 +1,34 @@
+<div class="container">
+    <h1>My Portfolio</h1>
+    <a href="/project/write" class="btn">프로젝트 추가</a>
+
+    <div class="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+        <% if(projects && projects.length > 0) { %>
+            <% projects.forEach(function(p) { %>
+                <div class="card" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                    <h3><%= p.project_name %></h3>
+                    <p style="color: #666; font-size: 0.9em;">
+                        <%= new Date(p.start_date).toLocaleDateString() %> ~ 
+                        <%= new Date(p.end_date).toLocaleDateString() %>
+                    </p>
+                    
+                    <div style="margin: 10px 0;">
+                        <% if(p.tech_stack) { %>
+                            <% p.tech_stack.split(', ').forEach(function(t) { %>
+                                <span style="background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.8em;"><%= t %></span>
+                            <% }); %>
+                        <% } %>
+                    </div>
+
+                    <p><%= p.project_description %></p>
+                    
+                    <% if(p.project_url) { %>
+                        <a href="<%= p.project_url %>" target="_blank">보러가기</a>
+                    <% } %>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p>등록된 프로젝트가 없습니다.</p>
+        <% } %>
+    </div>
+</div>

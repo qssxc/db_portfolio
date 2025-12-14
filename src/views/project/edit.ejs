@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('../partials/nav', { title: title, user: user }) %>
+    <div class="container">
+        <h1>프로젝트 수정</h1>
+        
+        <form action="/project/update/<%= project.project_id %>" method="POST">
+            
+            <div class="input-group">
+                <label>프로젝트명</label>
+                <input type="text" name="project_name" value="<%= project.project_name %>" required>
+            </div>
+
+            <div class="input-group">
+                <label>진행 기간</label>
+                <input type="date" name="start_date" value="<%= project.start_date_str %>"> ~ 
+                <input type="date" name="end_date" value="<%= project.end_date_str %>">
+            </div>
+
+            <div class="input-group">
+                <label>관련 링크</label>
+                <input type="text" name="url" value="<%= project.project_url %>">
+            </div>
+
+            <div class="input-group">
+                <label>사용 기술</label>
+                <div class="tech-checkboxes">
+                    <% techs.forEach(function(tech) { %>
+                        <label style="margin-right: 10px;">
+                            <input type="checkbox" name="tech_ids" value="<%= tech.tech_id %>"
+                                <%= selectedTechIds.includes(tech.tech_id) ? 'checked' : '' %>>
+                            <%= tech.tech_name %>
+                        </label>
+                    <% }); %>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>상세 설명</label>
+                <textarea name="description" rows="10"><%= project.project_description %></textarea>
+            </div>
+
+            <button type="submit" class="button">수정 완료</button>
+            <a href="/user/<%= user.user_id %>" class="button" style="background-color: #6c757d;">취소</a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('../partials/nav', { title: title, user: user }) %>
+    <div class="container">
+        <h1>등록된 개발자 목록</h1>
+        <table class="user-table" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background: #f8f9fa; border-bottom: 2px solid #ddd;">
+                    <th style="padding: 12px; text-align: left;">이름</th>
+                    <th style="padding: 12px; text-align: left;">아이디</th>
+                    <th style="padding: 12px; text-align: left;">이메일</th>
+                    <th style="padding: 12px; text-align: center;">상세보기</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(function(u) { %>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 12px;"><%= u.name %></td>
+                        <td style="padding: 12px;"><%= u.user_id %></td>
+                        <td style="padding: 12px;"><%= u.email %></td>
+                        <td style="padding: 12px; text-align: center;">
+                            <a href="/user/<%= u.user_id %>" class="button">포트폴리오 보기</a>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
